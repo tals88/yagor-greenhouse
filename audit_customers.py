@@ -29,7 +29,7 @@ from lib.config import PROJECT_DIR
 from lib.mapping import load_mappings
 from lib.matching import normalize
 from lib.priority import priority_get
-from lib.sheet import gws_read
+from lib.sheet import gws_read, is_loaded_docno
 
 
 def _longest_common_substring_len(a: str, b: str) -> int:
@@ -100,7 +100,7 @@ def main() -> int:
         docno = row[9].strip()
         customer = row[2].strip()
         warehouse = row[1].strip()
-        if not docno.startswith("SH") or not customer:
+        if not is_loaded_docno(docno) or not customer:
             continue
         entry = docs.setdefault(docno, {
             "sheet_customer": customer,

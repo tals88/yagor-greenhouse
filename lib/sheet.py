@@ -6,6 +6,16 @@ import subprocess
 
 from lib.config import ENV, PROJECT_DIR
 
+# Priority delivery-note numbers written to col J. Until Dec 2026 every
+# document opened as SH...; Priority now opens drafts with a temporary T...
+# number (deletable, like temporary invoices). Both mean "already loaded".
+_DOCNO_RE = re.compile(r"^(SH|T)\d")
+
+
+def is_loaded_docno(docno: str) -> bool:
+    """True if a col J value is a Priority DOCNO (SH... or temporary T...)."""
+    return bool(_DOCNO_RE.match((docno or "").strip()))
+
 
 def gws_read(sheet_range: str) -> dict:
     """Read a range from the Google Sheet."""
@@ -157,7 +167,7 @@ def parse_orders(all_rows: list[list[str]]) -> tuple[list[dict], dict[tuple, str
         if not customer or not product or not order_num:
             continue
 
-        if docno.startswith("SH"):
+        if is_loaded_docno(docno):
             existing_docs[(order_num, warehouse, customer, date_key)] = docno
             continue
 

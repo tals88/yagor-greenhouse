@@ -91,7 +91,7 @@ For batch writes (multiple rows at once), combine all updates into a single `dat
 
 **Skip excluded rows:** if column I contains `N` or `n`, the customer has marked this line for exclusion — skip it entirely.
 
-**Skip already-processed rows:** if column J already contains a `DOCNO` (starts with `SH`), this row was already loaded — skip it.
+**Skip already-processed rows:** if column J already contains a `DOCNO` (starts with `SH`, or with `T` for the temporary draft numbers Priority uses since Dec 2026, e.g. `T123`), this row was already loaded — skip it.
 
 **Grouping:** Rows with the same **(column A + column B + column C)** belong to the same delivery note. Each unique combination of (order number + warehouse + customer) = 1 delivery note in Priority.
 

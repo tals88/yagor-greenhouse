@@ -26,7 +26,7 @@ from collections import defaultdict
 from datetime import datetime
 
 from lib.config import PROJECT_DIR
-from lib.sheet import gws_read
+from lib.sheet import gws_read, is_loaded_docno
 from lib.priority import fetch_reference_data
 from lib.mapping import load_mappings
 from lib.matching import resolve_all
@@ -75,7 +75,7 @@ def parse_all_rows(all_rows: list[list[str]]) -> list[dict]:
         except ValueError:
             qty = 0
 
-        if docno.startswith("SH"):
+        if is_loaded_docno(docno):
             status = "ALREADY_LOADED"
         elif exclude == "N":
             status = "EXCLUDED"
@@ -97,7 +97,7 @@ def parse_all_rows(all_rows: list[list[str]]) -> list[dict]:
             "product": product,
             "pack_type": pack_type,
             "exclude": exclude,
-            "existing_docno": docno if docno.startswith("SH") else "",
+            "existing_docno": docno if is_loaded_docno(docno) else "",
             "existing_created_at": created_at,
             "existing_error": error,
             "use_today": use_today,
